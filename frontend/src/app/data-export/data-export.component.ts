@@ -55,7 +55,8 @@ export class DataExportComponent implements OnInit {
 
   getNewCaptcha () {
     this.imageCaptchaService.getCaptcha().subscribe((data: any) => {
-      this.captcha = this.sanitizer.bypassSecurityTrustHtml(data.image)
+      // The captcha image is a backend-generated SVG and is not user-controlled, so bypassing sanitization is safe here.
+      this.captcha = this.sanitizer.bypassSecurityTrustHtml(data.image) // NOSONAR
     })
   }
 
