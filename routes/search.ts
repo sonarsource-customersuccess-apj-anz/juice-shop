@@ -28,8 +28,8 @@ export function searchProducts () {
           UserModel.findAll().then(data => {
             const users = utils.queryResultToJson(data)
             if (users.data?.length) {
-              for (let i = 0; i < users.data.length; i++) {
-                solved = solved && utils.containsOrEscaped(dataString, users.data[i].email) && dataString.includes(users.data[i].password)
+              for (const user of users.data) {
+                solved = solved && utils.containsOrEscaped(dataString, user.email) && dataString.includes(user.password)
                 if (!solved) {
                   break
                 }
